@@ -210,7 +210,8 @@ qic.ip <- function(x) {
   if (getOption('qic.screenedmr', default = FALSE)) {
     as <- mean(s, na.rm = T)
     uls <- as * 3.2665
-    s  <- s[s < uls]
+    # s  <- s[s < uls]
+    s[s > uls] <- NA
   }
   
   as <- mean(s, na.rm = TRUE)
